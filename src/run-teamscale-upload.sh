@@ -46,7 +46,8 @@ esac
 
 if [[ "$OS" == "Windows" ]]; then
   curl -L "https://github.com/cqse/teamscale-upload/releases/download/$VERSION/teamscale-upload-windows-x86_64.zip" -o teamscale-upload.zip
-  unzip teamscale-upload.zip;
+  # Git Bash does not always ship unzip, and its own tar cannot read zip archives, but Windows' tar can.
+  "$SYSTEMROOT/System32/tar.exe" -xf teamscale-upload.zip || fail "Could not extract teamscale-upload.zip."
   LAUNCHER="./teamscale-upload/bin/teamscale-upload.bat"
 else
   wget -O teamscale-upload.zip "https://github.com/cqse/teamscale-upload/releases/download/$VERSION/teamscale-upload-linux-x86_64.zip";
