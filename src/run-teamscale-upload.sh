@@ -52,7 +52,7 @@ if [[ "$OS" == "Windows" ]]; then
   LAUNCHER="./teamscale-upload/bin/teamscale-upload.bat"
 else
   wget -O teamscale-upload.zip "https://github.com/cqse/teamscale-upload/releases/download/$VERSION/teamscale-upload-linux-x86_64.zip" || fail "Could not download teamscale-upload $VERSION."
-  unzip teamscale-upload.zip
+  unzip teamscale-upload.zip || fail "Could not extract teamscale-upload.zip."
   LAUNCHER="./teamscale-upload/bin/teamscale-upload"
   chmod +x "$LAUNCHER"
 fi
