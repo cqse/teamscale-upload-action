@@ -69,7 +69,7 @@ jobs:
           message: 'This is a test message.'
           input: 'test_resources/input_file'
   test-windows:
-    runs-on: 'windows-2022'
+    runs-on: 'windows-latest'
     name: 'Test workflow Windows'
     steps:
       - uses: 'actions/checkout@v2'
